@@ -1,0 +1,9 @@
+Api/OrderService.Identity/bin/
+Api/OrderService.Identity/obj/
+Api/OrderService/.vs/
+Api/OrderService/bin/
+Api/OrderService/obj/
+ApiGateway/bin/
+ApiGateway/obj/
+ApiGateway/.vs/
+Frontend/node_modules/

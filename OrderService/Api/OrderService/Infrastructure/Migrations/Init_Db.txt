@@ -1,0 +1,83 @@
+﻿CREATE DATABASE Order_R_Db
+CREATE DATABASE Order_W_Db
+
+use Order_R_Db
+use Order_W_Db
+
+CREATE TABLE InboxMessages (
+	  Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	  QueueType VARCHAR(MAX),
+	  Consumer VARCHAR(MAX),
+	  Payload NVARCHAR(MAX),
+	  ReceivedAt DATETIME2,
+	  DateCreated DATETIME2,
+	  DateModified DATETIME2,
+	  IsDeleted BIT DEFAULT 0
+  )
+
+  CREATE TABLE OutboxMessages(
+	Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	EventType VARCHAR(MAX),
+	QueueType VARCHAR(MAX),
+	Payload NVARCHAR(MAX),
+	OccurredAt DATETIME2,
+	Published BIT DEFAULT 0,
+	PublishedAt DATETIME2,
+	Attempts INT DEFAULT 0,
+	DateCreated DATETIME2,
+	DateModified DATETIME2,
+	IsDeleted BIT DEFAULT 0
+  )
+
+  CREATE TABLE Orders (
+	Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	UserId UNIQUEIDENTIFIER,
+	CustomerName NVARCHAR(MAX),
+	Email NVARCHAR(MAX),
+	PhoneNumber NVARCHAR(MAX),
+	Address NVARCHAR(MAX),
+	Status VARCHAR(MAX),
+	Note NVARCHAR(MAX),
+	TotalPrice DECIMAL(19,4),
+	TotalDiscount DECIMAL(19,4),
+	TotalTax DECIMAL(19,4),
+	TotalNet DECIMAL(19,4),
+	TotalGross DECIMAL(19,4),
+	DateCreated DATETIME2,
+	DateModified DATETIME2,
+	IsDeleted BIT DEFAULT 0
+  )
+
+  CREATE TABLE OrderDetails (
+	Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	OrderId UNIQUEIDENTIFIER NOT NULL,
+	ProductId UNIQUEIDENTIFIER NOT NULL,
+	Quantity INT,
+	Price DECIMAL(19,4),
+	PriceTotal DECIMAL(19,4)
+	Tax DECIMAL(19,4),
+	Discount DECIMAL(19,4),
+	Status VARCHAR(MAX),
+	DateCreated DATETIME2,
+	DateModified DATETIME2,
+	IsDeleted BIT DEFAULT 0
+  )
+
+  CREATE TABLE Products (
+	Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	Name NVARCHAR(MAX),
+	Price DECIMAL(19,4),
+	Description NVARCHAR(MAX),
+	DateCreated DATETIME2,
+	DateModified DATETIME2,
+	IsDeleted BIT DEFAULT 0
+  )
+
+ CREATE TABLE DeadLetter (
+	Id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	Payload NVARCHAR(MAX),
+	ReasonFailed NVARCHAR(MAX),
+	DateCreated DATETIME2,
+	DateModified DATETIME2,
+	IsDeleted BIT DEFAULT 0
+)
